@@ -5,6 +5,7 @@ import WhyChooseUs from "@/components/WhyChooseUs";
 import TrustIndicators from "@/components/TrustIndicators";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import Chatbot from "@/components/Chatbot";
 
 const Index = () => {
   return (
@@ -16,6 +17,7 @@ const Index = () => {
       <TrustIndicators />
       <ContactSection />
       <Footer />
+      <Chatbot />
     </div>
   );
 };
