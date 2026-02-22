@@ -1,10 +1,19 @@
 import LeadForm from "./LeadForm";
+import heroHouse from "@/assets/hero-house.jpg";
 
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center py-20 px-4 overflow-hidden">
-      {/* Subtle gold radial glow */}
-      <div className="absolute inset-0 pointer-events-none">
+      {/* Background image */}
+      <div className="absolute inset-0">
+        <img
+          src={heroHouse}
+          alt="Modern luxury house"
+          className="w-full h-full object-cover opacity-30"
+        />
+        {/* Dark gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/70 to-background" />
+        {/* Gold subtle glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-primary/5 blur-3xl" />
       </div>
 
