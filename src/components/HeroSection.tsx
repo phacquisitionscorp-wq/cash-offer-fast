@@ -1,6 +1,5 @@
 import LeadForm from "./LeadForm";
 import heroHouse from "@/assets/hero-house.jpg";
-import phLogo from "@/assets/ph-logo.png";
 
 const HeroSection = () => {
   return (
@@ -22,7 +21,9 @@ const HeroSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Left: Copy */}
           <div className="text-center lg:text-left animate-fade-in-up">
-            <img src={phLogo} alt="PH Acquisitions Corp logo" className="w-28 h-28 mx-auto lg:mx-0 mb-4 object-contain" />
+            <p className="text-primary font-semibold tracking-widest uppercase text-sm mb-4">
+              PH Acquisitions Corp
+            </p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold leading-tight mb-6">
               Sell Your Property{" "}
               <span className="text-gold-gradient">Fast for Cash</span>

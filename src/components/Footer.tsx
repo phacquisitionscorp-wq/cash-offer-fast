@@ -14,18 +14,12 @@ const Footer = () => {
             PHacquisitionscorp@gmail.com
           </a>
         </div>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+        <div className="pt-2">
           <Link
             to="/jv"
             className="text-xs text-muted-foreground hover:text-primary transition-colors"
           >
             Partner With Us (JV Opportunities)
-          </Link>
-          <Link
-            to="/investors"
-            className="text-xs text-muted-foreground hover:text-primary transition-colors"
-          >
-            For Investors
           </Link>
         </div>
         <p className="text-muted-foreground text-xs pt-4">

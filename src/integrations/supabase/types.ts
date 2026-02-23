@@ -14,39 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      investor_inquiries: {
-        Row: {
-          created_at: string
-          email: string
-          full_name: string
-          id: string
-          investment_areas: string
-          message: string
-          phone: string
-          property_types: string
-        }
-        Insert: {
-          created_at?: string
-          email: string
-          full_name: string
-          id?: string
-          investment_areas: string
-          message: string
-          phone: string
-          property_types: string
-        }
-        Update: {
-          created_at?: string
-          email?: string
-          full_name?: string
-          id?: string
-          investment_areas?: string
-          message?: string
-          phone?: string
-          property_types?: string
-        }
-        Relationships: []
-      }
       jv_inquiries: {
         Row: {
           created_at: string
