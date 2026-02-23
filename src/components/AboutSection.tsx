@@ -1,28 +1,28 @@
 import { Building2, Users, ShieldCheck, ArrowUp } from "lucide-react";
 
 const cards = [
-  {
-    icon: Building2,
-    title: "Residential & Commercial",
-    desc: "From single-family homes to multi-unit complexes and commercial buildings — we buy all property types.",
-  },
-  {
-    icon: Users,
-    title: "Local Market Experts",
-    desc: "Our team lives and works in your community. We know the neighborhoods, values, and trends.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Transparent & Honest",
-    desc: "No hidden fees, no pressure. Just a fair offer and a simple closing process you can trust.",
-  },
-];
+{
+  icon: Building2,
+  title: "Residential & Commercial",
+  desc: "From single-family homes to multi-unit complexes and commercial buildings — we buy all property types."
+},
+{
+  icon: Users,
+  title: "Local Market Experts",
+  desc: "Our team lives and works in your community. We know the neighborhoods, values, and trends."
+},
+{
+  icon: ShieldCheck,
+  title: "Transparent & Honest",
+  desc: "No hidden fees, no pressure. Just a fair offer and a simple closing process you can trust."
+}];
+
 
 const stats = [
-  { value: "200+", label: "Properties Bought" },
-  { value: "24hr", label: "Avg. Offer Time" },
-  { value: "98%", label: "Client Satisfaction" },
-];
+{ value: "200+", label: "Properties Bought" },
+{ value: "24hr", label: "Avg. Offer Time" },
+{ value: "98%", label: "Client Satisfaction" }];
+
 
 const AboutSection = () => {
   const scrollToTop = () => {
@@ -43,32 +43,32 @@ const AboutSection = () => {
               <span className="text-primary">Local Buyers</span>
             </h2>
             <div className="space-y-6 text-muted-foreground text-lg leading-relaxed">
-              <p>
-                We're a team of local real estate professionals who specialize in making fast, fair cash offers on residential and commercial properties. With deep roots in the community and years of experience, we understand the local market inside and out.
+              <p>We are local real estate professionals who specialize in making fast, fair cash offers on residential and commercial properties. With deep roots in the community and years of experience, we understand the local market inside and out.
+
               </p>
-              <p>
-                Whether you're facing foreclosure, dealing with an inherited property, going through a divorce, or simply need to sell fast — we're here to help with a hassle-free, transparent process.
+              <p>Whether you're facing foreclosure, dealing with an inherited property, going through a divorce, or simply need to sell fast, we're here to help with a hassle-free, transparent process.
+
               </p>
             </div>
 
             {/* Stats */}
-            <div className="flex gap-12 mt-10">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <p className="font-display text-3xl font-bold text-primary">{stat.value}</p>
-                  <p className="text-muted-foreground text-sm mt-1">{stat.label}</p>
-                </div>
-              ))}
-            </div>
+            
+
+
+
+
+
+
+
           </div>
 
           {/* Right column - cards */}
           <div className="space-y-6">
-            {cards.map((card) => (
-              <div
-                key={card.title}
-                className="rounded-xl border gold-border bg-card p-6 flex gap-5 items-start"
-              >
+            {cards.map((card) =>
+            <div
+              key={card.title}
+              className="rounded-xl border gold-border bg-card p-6 flex gap-5 items-start">
+
                 <div className="rounded-lg bg-primary/15 p-3 shrink-0">
                   <card.icon className="w-6 h-6 text-primary" />
                 </div>
@@ -81,14 +81,14 @@ const AboutSection = () => {
                   </p>
                 </div>
               </div>
-            ))}
+            )}
 
             {/* Back to form button */}
             <div className="flex justify-end mt-4">
               <button
                 onClick={scrollToTop}
-                className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground hover:brightness-110 transition-all duration-300 text-sm uppercase tracking-wider"
-              >
+                className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground hover:brightness-110 transition-all duration-300 text-sm uppercase tracking-wider">
+
                 <ArrowUp className="w-4 h-4" />
                 Back to Form
               </button>
@@ -96,8 +96,8 @@ const AboutSection = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 export default AboutSection;
