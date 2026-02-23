@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const Footer = () => {
   return (
     <footer className="py-10 px-4 border-t gold-border bg-card">
@@ -11,6 +13,14 @@ const Footer = () => {
           <a href="mailto:PHacquisitionscorp@gmail.com" className="hover:text-primary transition-colors">
             PHacquisitionscorp@gmail.com
           </a>
+        </div>
+        <div className="pt-2">
+          <Link
+            to="/jv"
+            className="text-xs text-muted-foreground hover:text-primary transition-colors"
+          >
+            Partner With Us (JV Opportunities)
+          </Link>
         </div>
         <p className="text-muted-foreground text-xs pt-4">
           © 2026 PH Acquisitions Corp. All rights reserved.
