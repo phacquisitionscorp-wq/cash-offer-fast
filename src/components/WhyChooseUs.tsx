@@ -9,7 +9,7 @@ const reasons = [
 
 
 const WhyChooseUs = () => {
-  return;
+  return null;
 
 
 

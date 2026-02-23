@@ -8,7 +8,7 @@ const indicators = [
 
 
 const TrustIndicators = () => {
-  return;
+  return null;
 
 
 

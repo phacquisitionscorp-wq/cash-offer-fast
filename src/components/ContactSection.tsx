@@ -1,7 +1,7 @@
 import { Phone, Mail } from "lucide-react";
 
 const ContactSection = () => {
-  return;
+  return null;
 
 
 
