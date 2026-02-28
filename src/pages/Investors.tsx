@@ -5,13 +5,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { Link } from "react-router-dom";
-import { ArrowLeft, CheckCircle } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 
 const Investors = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     full_name: "",
     phone: "",
@@ -33,28 +33,9 @@ const Investors = () => {
     if (error) {
       toast({ title: "Error", description: "Something went wrong. Please try again.", variant: "destructive" });
     } else {
-      setIsSubmitted(true);
+      navigate("/thank-you");
     }
   };
-
-  if (isSubmitted) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center px-4">
-        <div className="text-center space-y-6 animate-fade-in-up">
-          <CheckCircle className="w-16 h-16 text-primary mx-auto" />
-          <h2 className="font-display text-3xl font-bold">Thank You</h2>
-          <p className="text-muted-foreground max-w-md mx-auto">
-            We've received your inquiry and will be in touch shortly with investment opportunities.
-          </p>
-          <Link to="/">
-            <Button variant="outline" className="gold-border mt-4">
-              <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
-            </Button>
-          </Link>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-background py-20 px-4">

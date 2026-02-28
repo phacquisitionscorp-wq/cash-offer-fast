@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
 const JVPartners = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -36,7 +36,7 @@ const JVPartners = () => {
         variant: "destructive",
       });
     } else {
-      setSubmitted(true);
+      navigate("/thank-you");
     }
   };
 
@@ -61,17 +61,6 @@ const JVPartners = () => {
           want to collaborate, we are open to working together.
         </p>
 
-        {submitted ? (
-          <div className="rounded-lg border gold-border bg-card p-8 text-center gold-glow">
-            <div className="text-4xl mb-4">✓</div>
-            <h3 className="font-display text-xl font-semibold text-primary mb-2">
-              Thank You!
-            </h3>
-            <p className="text-muted-foreground">
-              We've received your inquiry and will be in touch soon.
-            </p>
-          </div>
-        ) : (
           <form
             onSubmit={handleSubmit}
             className="space-y-4 rounded-lg border gold-border bg-card p-6 sm:p-8"
@@ -119,7 +108,6 @@ const JVPartners = () => {
               {loading ? "Submitting..." : "Submit Inquiry"}
             </button>
           </form>
-        )}
       </div>
     </div>
   );

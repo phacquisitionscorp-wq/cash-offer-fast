@@ -1,11 +1,12 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
 const LeadForm = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     property_address: "",
     full_name: "",
@@ -29,21 +30,9 @@ const LeadForm = () => {
     if (error) {
       toast({ title: "Something went wrong. Please try again.", variant: "destructive" });
     } else {
-      setSubmitted(true);
+      navigate("/thank-you");
     }
   };
-
-  if (submitted) {
-    return (
-      <div className="rounded-lg border gold-border bg-card p-8 text-center gold-glow">
-        <div className="text-4xl mb-4">✓</div>
-        <h3 className="font-display text-xl font-semibold text-primary mb-2">Thank You!</h3>
-        <p className="text-muted-foreground">
-          A representative from PH Acquisitions Corp will contact you within 24 hours.
-        </p>
-      </div>
-    );
-  }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
