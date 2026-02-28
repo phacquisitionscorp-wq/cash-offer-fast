@@ -1,43 +1,40 @@
 
-# Add JV and Investor Inquiries to Admin Dashboard
 
-## What's Changing
+# Add a "Thank You" Confirmation Page
 
-The admin dashboard at `/admin/dashboard` will be upgraded with **three tabs** so you can view all submissions in one place:
+## Overview
 
-1. **Leads** (existing) -- property seller leads from the main form
-2. **JV Inquiries** -- joint venture partner submissions from `/jv`
-3. **Investor Inquiries** -- investor submissions from `/investors`
+Create a dedicated `/thank-you` page that users are redirected to after submitting any form (lead form, JV inquiry, or investor inquiry). This replaces the current inline "Thank You" messages with a full-page experience.
 
-## How It Will Work
+## What Users Will See
 
-- When you log in at `/admin`, you'll see three tabs at the top of the dashboard
-- Each tab shows its own table with the relevant columns
-- A count badge on each tab shows how many submissions are in that category
-- Everything stays protected behind your admin login
+A clean, full-page confirmation with:
+- A checkmark icon
+- "Thank You!" heading
+- Message: "We will contact you soon. A representative from PH Acquisitions Corp will reach out within 24 hours."
+- A "Back to Home" button
 
-## Tab Details
+## Changes
 
-| Tab | Columns Shown |
-|-----|--------------|
-| Leads | Name, Property Address, Phone, Email, Date |
-| JV Inquiries | Name, Phone, Email, Message, Date |
-| Investor Inquiries | Name, Phone, Email, Investment Areas, Property Types, Message, Date |
+### 1. New page: `src/pages/ThankYou.tsx`
+- Full-screen centered layout matching the black and gold theme
+- Checkmark icon, thank you heading, confirmation message
+- "Back to Home" button linking to `/`
 
-## Database Changes
+### 2. Update routing: `src/App.tsx`
+- Add `/thank-you` route pointing to the new page
 
-- **RLS policies** need to be added so authenticated (admin) users can **read** JV and investor inquiries (currently only INSERT is allowed on those tables)
-- No new tables needed
+### 3. Update `src/components/LeadForm.tsx`
+- After successful submission, redirect to `/thank-you` using `useNavigate()` instead of showing the inline success message
 
-## Technical Details
+### 4. Update `src/pages/JVPartners.tsx`
+- After successful submission, redirect to `/thank-you` instead of showing the inline success message
 
-**File modified:** `src/pages/AdminDashboard.tsx`
+### 5. Update `src/pages/Investors.tsx`
+- After successful submission, redirect to `/thank-you` instead of showing the inline success message
 
-- Add tabs using the existing Radix UI Tabs component (`@radix-ui/react-tabs`)
-- Fetch data from all three tables (`leads`, `jv_inquiries`, `investor_inquiries`) on load
-- Display each in its own tab panel with the appropriate table columns
-- Style tabs with the existing black and gold theme
+## Design
+- Same black and gold styling as the rest of the site
+- Centered layout with the gold glow effect
+- Clean, professional, and reassuring
 
-**Database migration (2 new RLS policies):**
-- `jv_inquiries`: Allow SELECT for authenticated users
-- `investor_inquiries`: Allow SELECT for authenticated users
