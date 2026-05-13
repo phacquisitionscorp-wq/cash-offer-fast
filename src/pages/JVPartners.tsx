@@ -28,7 +28,7 @@ const JVPartners = () => {
       return;
     }
     setLoading(true);
-    const { error } = await supabase.from("jv_inquiries").insert([form]);
+    const { data: savedInquiry, error } = await supabase.from("jv_inquiries").insert([form]).select().single();
     setLoading(false);
     if (error) {
       toast({
@@ -36,6 +36,22 @@ const JVPartners = () => {
         variant: "destructive",
       });
     } else {
+      // Send email notification (non-blocking — won't affect form success)
+      try {
+        const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+        const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+        await fetch(`${supabaseUrl}/functions/v1/send-lead-email`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": supabaseKey,
+            "Authorization": `Bearer ${supabaseKey}`,
+          },
+          body: JSON.stringify({ ...savedInquiry, form_type: "jv" }),
+        });
+      } catch (emailErr) {
+        console.error("Email notification failed (non-blocking):", emailErr);
+      }
       navigate("/thank-you");
     }
   };

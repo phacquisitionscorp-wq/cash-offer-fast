@@ -25,11 +25,27 @@ const LeadForm = () => {
       return;
     }
     setLoading(true);
-    const { error } = await supabase.from("leads").insert([form]);
+    const { data: savedLead, error } = await supabase.from("leads").insert([form]).select().single();
     setLoading(false);
     if (error) {
       toast({ title: "Something went wrong. Please try again.", variant: "destructive" });
     } else {
+      // Send email notification (non-blocking — won't affect form success)
+      try {
+        const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+        const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+        await fetch(`${supabaseUrl}/functions/v1/send-lead-email`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": supabaseKey,
+            "Authorization": `Bearer ${supabaseKey}`,
+          },
+          body: JSON.stringify({ ...savedLead, form_type: "lead" }),
+        });
+      } catch (emailErr) {
+        console.error("Email notification failed (non-blocking):", emailErr);
+      }
       navigate("/thank-you");
     }
   };

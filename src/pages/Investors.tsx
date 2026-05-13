@@ -28,11 +28,27 @@ const Investors = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    const { error } = await supabase.from("investor_inquiries").insert([formData]);
+    const { data: savedInquiry, error } = await supabase.from("investor_inquiries").insert([formData]).select().single();
     setIsSubmitting(false);
     if (error) {
       toast({ title: "Error", description: "Something went wrong. Please try again.", variant: "destructive" });
     } else {
+      // Send email notification (non-blocking — won't affect form success)
+      try {
+        const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+        const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+        await fetch(`${supabaseUrl}/functions/v1/send-lead-email`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": supabaseKey,
+            "Authorization": `Bearer ${supabaseKey}`,
+          },
+          body: JSON.stringify({ ...savedInquiry, form_type: "investor" }),
+        });
+      } catch (emailErr) {
+        console.error("Email notification failed (non-blocking):", emailErr);
+      }
       navigate("/thank-you");
     }
   };
