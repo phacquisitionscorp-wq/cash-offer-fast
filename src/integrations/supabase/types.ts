@@ -14,6 +14,200 @@ export type Database = {
   }
   public: {
     Tables: {
+      agents: {
+        Row: {
+          brokerage: string | null
+          created_at: string
+          email: string | null
+          id: string
+          last_contacted_at: string | null
+          license_number: string | null
+          name: string | null
+          opted_out: boolean
+          opted_out_at: string | null
+          phone: string
+          updated_at: string
+        }
+        Insert: {
+          brokerage?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          last_contacted_at?: string | null
+          license_number?: string | null
+          name?: string | null
+          opted_out?: boolean
+          opted_out_at?: string | null
+          phone: string
+          updated_at?: string
+        }
+        Update: {
+          brokerage?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          last_contacted_at?: string | null
+          license_number?: string | null
+          name?: string | null
+          opted_out?: boolean
+          opted_out_at?: string | null
+          phone?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      scraped_listings: {
+        Row: {
+          address: string
+          agent_id: string | null
+          bathrooms: number | null
+          bedrooms: number | null
+          city: string | null
+          created_at: string
+          days_on_market: number | null
+          description: string | null
+          external_id: string
+          fixer_score: number
+          fixer_signals: string[]
+          id: string
+          latitude: number | null
+          listing_status: string | null
+          listing_url: string | null
+          longitude: number | null
+          lot_size: number | null
+          photo_url: string | null
+          price: number | null
+          property_type: string | null
+          raw_data: Json | null
+          source: string
+          square_footage: number | null
+          state: string | null
+          status: string
+          updated_at: string
+          year_built: number | null
+          zip_code: string | null
+        }
+        Insert: {
+          address: string
+          agent_id?: string | null
+          bathrooms?: number | null
+          bedrooms?: number | null
+          city?: string | null
+          created_at?: string
+          days_on_market?: number | null
+          description?: string | null
+          external_id: string
+          fixer_score?: number
+          fixer_signals?: string[]
+          id?: string
+          latitude?: number | null
+          listing_status?: string | null
+          listing_url?: string | null
+          longitude?: number | null
+          lot_size?: number | null
+          photo_url?: string | null
+          price?: number | null
+          property_type?: string | null
+          raw_data?: Json | null
+          source?: string
+          square_footage?: number | null
+          state?: string | null
+          status?: string
+          updated_at?: string
+          year_built?: number | null
+          zip_code?: string | null
+        }
+        Update: {
+          address?: string
+          agent_id?: string | null
+          bathrooms?: number | null
+          bedrooms?: number | null
+          city?: string | null
+          created_at?: string
+          days_on_market?: number | null
+          description?: string | null
+          external_id?: string
+          fixer_score?: number
+          fixer_signals?: string[]
+          id?: string
+          latitude?: number | null
+          listing_status?: string | null
+          listing_url?: string | null
+          longitude?: number | null
+          lot_size?: number | null
+          photo_url?: string | null
+          price?: number | null
+          property_type?: string | null
+          raw_data?: Json | null
+          source?: string
+          square_footage?: number | null
+          state?: string | null
+          status?: string
+          updated_at?: string
+          year_built?: number | null
+          zip_code?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scraped_listings_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "agents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sms_messages: {
+        Row: {
+          agent_id: string
+          body: string
+          created_at: string
+          direction: string
+          error: string | null
+          id: string
+          listing_id: string | null
+          provider_sid: string | null
+          status: string
+        }
+        Insert: {
+          agent_id: string
+          body: string
+          created_at?: string
+          direction: string
+          error?: string | null
+          id?: string
+          listing_id?: string | null
+          provider_sid?: string | null
+          status?: string
+        }
+        Update: {
+          agent_id?: string
+          body?: string
+          created_at?: string
+          direction?: string
+          error?: string | null
+          id?: string
+          listing_id?: string | null
+          provider_sid?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sms_messages_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "agents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sms_messages_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "scraped_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       investor_inquiries: {
         Row: {
           created_at: string

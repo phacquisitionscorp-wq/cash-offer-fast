@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { LogOut } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import DealsTab from "@/components/DealsTab";
 
 interface Lead {
   id: string;
@@ -97,6 +98,9 @@ const AdminDashboard = () => {
               </TabsTrigger>
               <TabsTrigger value="investors" className="gap-2">
                 Investor Inquiries <Badge variant="secondary" className="ml-1">{investorInquiries.length}</Badge>
+              </TabsTrigger>
+              <TabsTrigger value="deals" className="gap-2">
+                Deal Scraper
               </TabsTrigger>
             </TabsList>
 
@@ -195,6 +199,10 @@ const AdminDashboard = () => {
                   </table>
                 </div>
               )}
+            </TabsContent>
+
+            <TabsContent value="deals">
+              <DealsTab />
             </TabsContent>
           </Tabs>
         )}
